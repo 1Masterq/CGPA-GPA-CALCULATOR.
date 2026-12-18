@@ -1,51 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GPA/ CGPA Calculator</title>
-  
+  <title>GPA / CGPA Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-   <div class="theme-switch">
-    <span>☀️</span>
 
-    <label class="switch">
-        <input type="checkbox" id="theme-toggle">
-        <span class="slider"></span>
-    </label>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <span class="meta">5.00 Scale</span>
+        <h1>GPA / CGPA Calculator</h1>
+      </div>
 
-    <span>🌙</span>
-</div>
-  <div class="card">
-    <h1>GPA / CGPA Calculator</h1>
-    <p>Enter your subject credits and grade points, then optionally add previous CGPA data.</p>
+      <label class="theme-control" for="theme-toggle" aria-label="Toggle dark mode">
+        <span class="theme-label" id="theme-label">Light</span>
+        <span class="switch">
+          <input type="checkbox" id="theme-toggle" />
+          <span class="slider"></span>
+        </span>
+      </label>
+    </header>
 
-    <div id="subjects"></div>
+    <p class="intro">
+      Add your courses for the current semester with credit units and grades. Leave previous CGPA blank if you only need this semester's GPA.
+    </p>
 
-    <button id="add-subject">Add Subject</button>
-    <button id="remove-subject" type="button">Remove Subject</button>
+    <!-- Courses table -->
+    <section class="panel" aria-labelledby="courses-heading">
+      <div class="panel-head">
+        <h2 id="courses-heading">Current Semester</h2>
+        <span class="meta" id="subject-count">4 courses</span>
+      </div>
 
-    <div class="card" style="margin-top: 1rem;">
-      <h2>CGPA Input</h2>
-      <label for="prev-cgpa">Previous CGPA</label>
-      <input id="prev-cgpa" type="number" step="0.01" min="0" max="10" placeholder="e.g. 3.50" />
+      <div class="table-labels" aria-hidden="true">
+        <span>#</span>
+        <span>Course (optional)</span>
+        <span>Units</span>
+        <span>Grade</span>
+        <span></span>
+      </div>
 
-      <label for="prev-credits">Previous Total Credits</label>
-      <input id="prev-credits" type="number" step="1" min="0" placeholder="e.g. 12" />
-    </div>
+      <div id="subjects" class="subjects-list"></div>
 
-    <button id="calculate">Calculate GPA/ CGPA</button>
+      <div class="row-actions">
+        <button id="add-subject" type="button" class="btn btn-secondary">+ Add course</button>
+        <button id="remove-subject" type="button" class="btn btn-ghost">Remove last</button>
+        <button id="reset-btn" type="button" class="btn btn-ghost" style="margin-left: auto;">Reset</button>
+      </div>
+    </section>
 
-    <div id="output" class="result" hidden></div>
-  </div>
-  
+    <!-- Previous CGPA -->
+    <section class="panel" aria-labelledby="prev-heading">
+      <div class="panel-head">
+        <h2 id="prev-heading">Previous Standing</h2>
+        <span class="meta">Optional</span>
+      </div>
+
+      <div class="prev-grid">
+        <div class="field">
+          <label for="prev-cgpa">Previous CGPA (0.00 – 5.00)</label>
+          <input id="prev-cgpa" type="number" step="0.01" min="0" max="5" placeholder="e.g. 3.50" />
+        </div>
+
+        <div class="field">
+          <label for="prev-credits">Previous Total Units</label>
+          <input id="prev-credits" type="number" step="1" min="0" placeholder="e.g. 42" />
+        </div>
+      </div>
+    </section>
+
+    <div id="form-error" class="error-note" role="alert" hidden></div>
+
+    <button id="calculate" type="button" class="btn btn-primary btn-block">Calculate GPA / CGPA</button>
+
+    <!-- Result -->
+    <section id="output" class="result-panel" aria-live="polite" hidden></section>
+
+    <!-- Reference scale -->
+    <details class="scale-details">
+      <summary>Grading scale &amp; classification reference</summary>
+      <div class="scale-grid">
+        <div>
+          <h3>Grade Points</h3>
+          <table class="ref-table">
+            <tbody>
+              <tr><td>A</td><td>70 – 100</td><td>5</td></tr>
+              <tr><td>B</td><td>60 – 69</td><td>4</td></tr>
+              <tr><td>C</td><td>50 – 59</td><td>3</td></tr>
+              <tr><td>D</td><td>45 – 49</td><td>2</td></tr>
+              <tr><td>E</td><td>40 – 44</td><td>1</td></tr>
+              <tr><td>F</td><td>0 – 39</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Degree Class</h3>
+          <table class="ref-table">
+            <tbody>
+              <tr><td>First Class</td><td>4.50 – 5.00</td></tr>
+              <tr><td>Second Class Upper (2:1)</td><td>3.50 – 4.49</td></tr>
+              <tr><td>Second Class Lower (2:2)</td><td>2.40 – 3.49</td></tr>
+              <tr><td>Third Class</td><td>1.50 – 2.39</td></tr>
+              <tr><td>Pass</td><td>1.00 – 1.49</td></tr>
+              <tr><td>Fail</td><td>Below 1.00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </main>
+
   <script src="script.js"></script>
-  
 </body>
 </html>
-
-
